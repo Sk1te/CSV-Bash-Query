@@ -13,16 +13,10 @@ if [ "$FilePath" == "Help" ]; then
     exit $?
 fi
 
-if [ ! -f "$FilePath" ]; then
-    echo "File does not exist" >&2
-    exit 1
+bash AskValidate.sh "$FilePath"
+if [ "$?" -ne "0" ]; then
+    exit $?
 fi
-if [[ "$FilePath" != *.csv ]]; then
-    echo "Invalid file. Use ./AskCSV only on .csv files." >&2
-    exit 1
-fi
-
-# To Do: Implement checking if the file has correct structure (header, missing columns, invalid data) 
 
 Command=$1
 shift
@@ -32,13 +26,13 @@ case "$Command" in
         bash AskCreate.sh "$FilePath" "$@"
         ;;
     Delete)
-
+        bash AskDelete.sh "$FilePath" "$@"
         ;;
     Update)
-
+        bash AskUpdate.sh "$FilePath" "$@"
         ;;
     PrintHeader)
-
+        bash AskPrintHeader.sh "$FilePath"
         ;;
     Print)
 

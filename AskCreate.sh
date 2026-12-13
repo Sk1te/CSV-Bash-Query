@@ -1,3 +1,5 @@
+#!/bin/bash
+
 FilePath=$1
 shift
 
@@ -10,7 +12,7 @@ for Arg in "$@"; do
         echo "Double quotation not allowed in the fields of the file ($Arg)." >&2
         exit 1
     fi
-     if [[ "$Arg" == *\n* ]]; then
+     if [[ "$Arg" == *$'\n'* ]]; then
         echo "Newline not allowed in the fields of the file ($Arg)." >&2
         exit 1
     fi
@@ -18,7 +20,7 @@ done
 
 NumofArgs=$(awk -F"," "NR == 1 {print NF-1; exit 0}" "$FilePath") || exit 1
 if [ "$NumofArgs" -ne "$#" ]; then
-    echo "Incomplete entry. Got $# arguments, expected $NumofArgs." >&2
+    echo "Invalid entry. Got $# arguments, expected $NumofArgs." >&2
     exit 1
 fi
 
