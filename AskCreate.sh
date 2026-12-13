@@ -18,6 +18,11 @@ for Arg in "$@"; do
     fi
 done
 
+if [[ -z "$Arg" ]]; then
+    echo "Empty fields are not allowed." >&2
+    exit 1
+fi
+
 NumofArgs=$(awk -F"," "NR == 1 {print NF-1; exit 0}" "$FilePath") || exit 1
 if [ "$NumofArgs" -ne "$#" ]; then
     echo "Invalid entry. Got $# arguments, expected $NumofArgs." >&2

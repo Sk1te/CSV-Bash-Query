@@ -13,10 +13,7 @@ if [ "$FilePath" == "Help" ]; then
     exit $?
 fi
 
-bash AskValidate.sh "$FilePath"
-if [ "$?" -ne "0" ]; then
-    exit $?
-fi
+bash AskValidate.sh "$FilePath" || exit $?
 
 Command=$1
 shift
