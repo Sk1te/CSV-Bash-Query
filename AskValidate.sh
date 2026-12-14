@@ -1,5 +1,9 @@
 #!/bin/bash
 
+ScriptDir=$(realpath "$(dirname "$0")") || exit 1
+
+bash "$ScriptDir/InternalValidNumArgs.sh" 1 "$@" || exit $?
+
 FilePath=$1
 shift
 
@@ -54,7 +58,7 @@ if ! awk -F',' ' NR == 1 { columns = NF }
     exit 1
 fi
 
-if grep -E "^,|,,|,$" "$FilePath"; then
+if grep -qE "^,|,,|,$" "$FilePath"; then
     echo "Invalid file. Empty column(s) found." >&2
     exit 1
 fi

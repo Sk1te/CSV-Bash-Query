@@ -1,26 +1,16 @@
 #!/bin/bash
 
+ScriptDir=$(realpath "$(dirname "$0")") || exit 1
+
 FilePath=$1
 shift
 
-if [[ $# -ne 1 ]]; then
-    echo "Invalid number of arguments. Got $#, expected 1." >&2
-    exit 1
-fi
+bash "$ScriptDir/InternalValidNumArgs.sh" 1 "$@" || exit $?
 
 ID=$1
 shift
 
-if [[ ! "$ID" =~ ^[1-9][0-9]*$ ]]; then
-    echo "Invalid ID. ID has to be a positive integer (01 and other invalid forms will not be accepted)" >&2
-    exit 1
-fi
-
-LastID=$(awk 'END {print NR-1}' "$FilePath") || exit 1
-if [[ "$ID" -gt "$LastID" ]]; then
-    echo "Invalid ID. Entry does not exist (ID too big)." >&2
-    exit 1
-fi
+bash "$ScriptDir/InternalValidID.sh" "$FilePath" "$ID" || exit $?
 
 Row=$((ID + 1))
 

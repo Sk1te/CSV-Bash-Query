@@ -1,5 +1,7 @@
 #!/bin/bash
 
+ScriptDir=$(realpath "$(dirname "$0")") || exit 1
+
 if [[ $# -lt 2  && "$1" != "Help" ]]; then
     echo "Not enough arguments. Do ./AskCSV FilePath Command Arg1 ... Argn (Args can be optional, depends on Command) or write ./AskCSV Help." >&2
     exit 1
@@ -9,33 +11,27 @@ FilePath=$1
 shift
 
 if [ "$FilePath" == "Help" ]; then
-    bash AskHelp.sh
+    bash "$ScriptDir/AskHelp.sh" "$@"
     exit $?
 fi
 
-bash AskValidate.sh "$FilePath" || exit $?
+bash "$ScriptDir/AskValidate.sh" "$FilePath" || exit $?
 
 Command=$1
 shift
 
 case "$Command" in
     Create)
-        bash AskCreate.sh "$FilePath" "$@"
+        bash "$ScriptDir/AskCreate.sh" "$FilePath" "$@" || exit $?
         ;;
     Delete)
-        bash AskDelete.sh "$FilePath" "$@"
+        bash "$ScriptDir/AskDelete.sh" "$FilePath" "$@" || exit $?
         ;;
     Update)
-        bash AskUpdate.sh "$FilePath" "$@"
+        bash "$ScriptDir/AskUpdate.sh" "$FilePath" "$@" || exit $?
         ;;
     PrintHeader)
-        bash AskPrintHeader.sh "$FilePath"
-        ;;
-    Print)
-
-        ;;
-    Sort)
-
+        bash "$ScriptDir/AskPrintHeader.sh" "$FilePath" "$@" || exit $?
         ;;
     *)
         echo "Invalid command. Check readme or write ./AskCSV Help for a list of commands." >&2
@@ -43,4 +39,4 @@ case "$Command" in
 
 esac
 
-exit $?
+exit 0
